@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset="utf-8">
+  <title>My Dream Villa VR</title>
+  <meta name="description" content="Dream House VR Experience">
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aframe-physics-system@4.0.1/dist/aframe-physics-system.min.js"></script>
+
+</head>
+
+<body>
+
+ <a-scene 
+    renderer="antialias: true; physicallyCorrectLights: true"
+    shadow="type: pcfsoft"
+    vr-mode-ui="enabled: true"
+    physics = "driver: ammo; debug: false">
+     
+    <a-light type="ambient" color="#ffffff" intensity="0.5"></a-light>
+
+    <!-- Assets -->
+    <a-assets>
+        <img id="grassTexture" src="assets/textures/grass.jpg">
+        <img id="roadTexture" src="assets/textures/road.jpg">
+        <img id="floorTile" src="assets/textures/tile.jpg">
+        <img id="skyTexture" src="assets/textures/sky.jpg">
+        <img id="treeTexture" src="assets/textures/tree.jpg">
+        <a-asset-item id="sofaModel" src="assets/models/sofa.glb"></a-asset-item>
+        <a-asset-item id="wcModel" src="assets/models/wc.glb"></a-asset-item>
+        <a-asset-item id="tvModel" src="assets/models/tv.glb"></a-asset-item>
+        <a-asset-item id="bedModel" src="assets/models/bed.glb"></a-asset-item>
+        <a-asset-item id="kitchenModel" src="assets/models/kitchen.glb"></a-asset-item>
+        <a-asset-item id="wardrobeModel" src="assets/models/wardrobe.glb"></a-asset-item>
+        <a-asset-item id="remoteModel" src="assets/models/Remote.glb"></a-asset-item>
+        <a-asset-item id="flatModel" src="assets/models/Flat-screen%20TV.glb"></a-asset-item>
+        <a-asset-item id="computerModel" src="assets/models/computer.glb"></a-asset-item>
+        <a-asset-item id="diningModel" src="assets/models/dining.glb"></a-asset-item>
+        <a-asset-item id="tennisModel" src="models/tennis.glb"></a-asset-item>
+        <a-asset-item id="chairModel" src="assets/models/chair.glb"></a-asset-item>
+        <a-asset-item id="dogModel" src="assets/models/dog.glb"></a-asset-item>
+        
+
+
+    </a-assets>
+     
+
+
+
+
+    <!-- Camera -->
+    <a-entity >
+      <a-camera wasd-controls position="0 2.5 89" rotation='0 180 0' look-controls></a-camera>
+    </a-entity>
+     
+ 
+<!-- Realistic Grass Land -->
+    <a-plane 
+      src="#grassTexture"
+      rotation="-90 0 0"
+      width="120"
+      height="120"
+      repeat="30 30"
+      material="roughness:1; metalness:0"
+      shadow="receive: true">
+    </a-plane>
+
+
+<!-- Environment Wrapper -->
+    <a-entity id="environment">
+        <!-- Tree 1 -->
+        <a-entity position="-20 0 -20">
+          <a-cylinder height="5" radius="0.5" color="#8B4513"></a-cylinder>
+          <a-sphere position="0 4 0" radius="2.5" color="#2E8B57"></a-sphere>
+        </a-entity>
+
+        <!-- Tree 2 -->
+        <a-entity position="25 0 -15">
+          <a-cylinder height="5" radius="0.5" color="#8B4513"></a-cylinder>
+          <a-sphere position="0 4 0" radius="2.5" color="#2E8B57"></a-sphere>
+        </a-entity>
+
+        <!-- Tree 3 -->
+        <a-entity position="-30 0 10">
+          <a-cylinder height="5" radius="0.5" color="#8B4513"></a-cylinder>
+          <a-sphere position="0 4 0" radius="2.5" color="#2E8B57"></a-sphere>
+        </a-entity>
+        
+        <!-- Plant 1 -->
+        <a-entity position="8 0 15">
+          <a-cylinder height="1" radius="0.2" color="#8B4513" position="0 0.5 0"></a-cylinder> <!-- Pot -->
+          <a-sphere radius="1" color="#228B22" position="0 1.5 0"></a-sphere> <!-- Leaves -->
+        </a-entity>
+
+        <!-- Plant 2 -->
+        <a-entity position="-10 0 12">
+          <a-cylinder height="1" radius="0.2" color="#8B4513" position="0 0.5 0"></a-cylinder>
+          <a-sphere radius="1" color="#32CD32" position="0 1.5 0"></a-sphere>
+        </a-entity>
+
+        
+        <!-- Street Light 1 -->
+        <a-entity position="-20 0 0">
+          <a-cylinder height="6" radius="0.2" color="#555" position="0 3 0"></a-cylinder> <!-- Pole -->
+          <a-sphere radius="0.5" color="#FFFFE0" position="0 6 0"></a-sphere> <!-- Lamp -->
+          <!-- Light -->
+          <a-light type="point" color="#FFFFAA" intensity="19" distance="38" position="0 6 0"></a-light>
+        </a-entity>
+
+        <!-- Street Light 2 -->
+        <a-entity position="20 0 0">
+          <a-cylinder height="6" radius="0.2" color="#555" position="0 3 0"></a-cylinder>
+          <a-sphere radius="0.5" color="rgba(255, 255, 224, 0.72)" position="0 6 0"></a-sphere>
+          <a-light type="point" color="#FFFFAA" intensity="19" distance="39" position="0 6 0"></a-light>
+        </a-entity>
+        
+    <a-entity 
+        gltf-model="#dogModel"
+        position="10 0.5 2"
+        scale="1.5 1.5 1.5"
+        animation="property: position; 
+                   dir: alternate; 
+                   dur: 6000; 
+                   loop: true; 
+                   to: 20 0 -30">
+    </a-entity>
+
+        
+        <!-- Driveway -->
+        <a-plane
+          src="#roadTexture"
+          rotation="-90 0 0"
+          width="12"
+          height="55"
+          position="0 0.01 30"
+          repeat="5 35"
+          shadow="receive: true">
+        </a-plane>
+        
+        <!-- Pool Area -->
+<a-entity position="20 0 -25">
+
+  <!-- POOL FLOOR (static physics body) -->
+  <a-box width="12" height="2" depth="10"
+         position="0 0 0"
+         material="color:#e0f7fa"
+         static-body>
+  </a-box>
+
+  <!-- BACK WALL -->
+  <a-box width="12" height="0.8" depth="0.5"
+         position="0 1 -3"
+         material="color:#fff"
+         static-body>
+  </a-box>
+
+  <!-- FRONT WALL -->
+  <a-box width="12" height="0.8" depth="0.5"
+         position="0 1 3"
+         material="color:#fff"
+         static-body>
+  </a-box>
+
+  <!-- LEFT WALL -->
+  <a-box width="0.5" height="0.8" depth="6"
+         position="-6 1 0"
+         material="color:#fff"
+         static-body>
+  </a-box>
+
+  <!-- RIGHT WALL -->
+  <a-box width="0.5" height="0.8" depth="6"
+         position="6 1 0"
+         material="color:#fff"
+         static-body>
+  </a-box>
+
+  <!-- WATER PHYSICS VOLUME -->
+  <a-box id="waterVolume"
+         width="11" height="0.5" depth="5"
+         position="0 1 0"
+         material="color:#00b0ff; opacity:0.7; transparent:true"
+         static-body>
+  </a-box>
+
+  <!-- MOVING WATER SURFACE -->
+  <a-plane width="11" height="2"
+           rotation="-90 0 0"
+           position="0 1.3 0"
+           material="color:#00abf9; opacity:0.7; transparent:true; metalness:0.3; roughness:0.2">
+
+      <a-animation attribute="position"
+                   dur="2000"
+                   direction="alternate"
+                   repeat="indefinite"
+                   to="0 1.05 0"
+                   easing="ease-in-out">
+      </a-animation>
+
+  </a-plane>
+    <a-entity 
+        gltf-model="#chairModel"
+        position=" 3 1.2 4.5"
+        rotation="0 -70 0"
+        scale="2 2 2">
+    </a-entity>
+    <a-entity 
+        gltf-model="#chairModel"
+        position=" -2 1.2 4.5"
+        rotation="0 -70 0"
+        scale="2 2 2">
+    </a-entity>
+    <a-entity 
+        gltf-model="#chairModel"
+        position=" 1 1.2 4.5"
+        rotation="0 -70 0"
+        scale="2 2 2">
+    </a-entity>
+    <a-entity 
+        gltf-model="#chairModel"
+        position=" -4 1.2 -3.8"
+        rotation="0 -240 0"
+        scale="2 2 2">
+    </a-entity>
+    <a-entity 
+        gltf-model="#chairModel"
+        position=" 1 1.2 -3.8"
+        rotation="0 -259 0"
+        scale="2 2 2">
+    </a-entity>
+    <a-entity 
+        gltf-model="#chairModel"
+        position=" 5 1.2 -3.8"
+        rotation="0 -276 0"
+        scale="2 2 2">
+    </a-entity>
+
+
+</a-entity>
+
+
+        <!-- Main Building Area -->
+        <a-box 
+          width="30"
+          height="0.5"
+          depth="30"
+          position="0 0.25 -10"
+          color="#DCDCDC"
+          shadow="receive: true">
+        </a-box>
+
+
+    </a-entity>
+      
+    <!-- Fence Wrapper -->
+    <a-entity id="fence">
+         <!-- Front Fence Left -->
+        <a-box width="45" height="3" depth="0.5" position="-37.5 1.5 60" color="#fff"></a-box>
+
+        <!-- Front Fence Right -->
+        <a-box width="45" height="3" depth="0.5" position="37.5 1.5 60" color="#fff"></a-box>
+
+        <!-- Gate -->
+        <a-box width="120" height="3" depth="0.5" position="0 1.5 -60" color="#fff"></a-box>
+        <a-box width="0.5" height="3" depth="120" position="-60 1.5 0" color="#fff"></a-box>
+        <a-box width="0.5" height="3" depth="120" position="60 1.5 0" color="#fff"></a-box>
+
+     <!-- Gate Wrapper -->
+        <a-entity id="mainGate"
+                  position="0 0 60"
+                  animation__open="property: position; to: 24 0 60; dur: 1800; startEvents: click"
+                  animation__close="property: position; to: 0 0 60; dur: 1800; startEvents: closeGate">
+
+          <!-- Main Solid Metal Panel -->
+          <a-box width="28"
+                 height="4"
+                 depth="0.8"
+                 position="0 2 0"
+                 color="#111"
+                 material="metalness:0.95; roughness:0.25"
+                 shadow="cast: true">
+          </a-box>
+
+          <!-- Subtle Outer Frame Border -->
+          <a-box width="29"
+                 height="4.5"
+                 depth="0.2"
+                 position="0 2 0.45"
+                 color="#222">
+          </a-box>
+
+          <!-- Bottom Sliding Rail -->
+          <a-box width="30"
+                 height="0.2"
+                 depth="1"
+                 position="0 0.2 0"
+                 color="#333">
+          </a-box>
+
+            
+        </a-entity>
+
+        <!-- Left Concrete Pillar -->
+        <a-box width="2.5"
+               height="5"
+               depth="2.5"
+               position="-16 2.5 60"
+               color="#d9d9d9"
+               shadow="cast: true">
+        </a-box>
+
+        <!-- Right Concrete Pillar -->
+        <a-box width="2.5"
+               height="5"
+               depth="2.5"
+               position="16 2.5 60"
+               color="#d9d9d9"
+               shadow="cast: true">
+        </a-box>
+
+
+    </a-entity>
+<!-- Villa Wrapper -->
+<a-entity id="villa" position="0 0 -10">
+
+ <!-- Modern Ground Floor Villa -->
+    <a-entity id="villaGround" position="0 0 -10">
+     
+      <!-- Floor Slab -->
+      <a-box width="22" height="0.2" depth="22" color="#eaeaea" shadow="receive: true"></a-box>
+
+      <!-- Outer Walls -->
+      <a-box width="22" height="4" depth="0.3" position="0 2 11" color=blue></a-box> <!-- Front -->
+      <a-box width="22" height="4" depth="0.3" position="0 2 -11" color=blue></a-box> <!-- Back -->
+      <a-box width="0.3" height="4" depth="22" position="-11 2 0" color=blue></a-box> <!-- Left -->
+      <a-box width="0.3" height="4" depth="22" position="11 2 0" color=blue></a-box> <!-- Right -->
+
+      <!-- Interior Partitions (Rooms) -->
+
+      <!-- Living Room + Dining Divider -->
+      <a-box width="0.2" height="3.5" depth="12" position="-5 1.75 2" color="#cccccc"></a-box>
+
+      <!-- Kitchen Block -->
+      <a-box width="6" height="3.5" depth="6" position="5 1.75 -5" color="#dddddd"></a-box>
+
+      <!-- Bedroom 1 (Back Left) -->
+      <a-box width="6" height="3.5" depth="6" position="-5 1.75 -5" color="#dddddd"></a-box>
+
+      <!-- Bedroom 2 / Guest Bedroom (Back Center) -->
+      <a-box width="6" height="3.5" depth="6" position="0 1.75 -5" color="#dddddd"></a-box>
+
+      <!-- Washroom (Back Right Corner) -->
+      <a-box width="4" height="3.2" depth="3" position="7 1.6 -7" color="#cccccc"></a-box>
+
+      <!-- Doors (gaps using floor color) -->
+      <a-box width="2" height="2.5" depth="0.1" position="-5 1 -4" color="#eaeaea"></a-box> <!-- Living Room -->
+      <a-box width="1.5" height="2.5" depth="0.1" position="-5 1 -7" color="#eaeaea"></a-box> <!-- Bedroom 1 -->
+      <a-box width="1.5" height="2.5" depth="0.1" position="0 1 -7" color="#eaeaea"></a-box> <!-- Bedroom 2 -->
+      <a-box width="1.5" height="2.5" depth="0.1" position="5 1 -3" color="#eaeaea"></a-box> <!-- Kitchen -->
+      <a-box width="1" height="2" depth="0.1" position="7 1 -6.5" color="#eaeaea"></a-box> <!-- Washroom -->
+
+      <!-- Windows -->
+      <a-box width="10" height="3.5" depth="0.2" position="-5 2 11" color="#9fd3ff" opacity="0.5"></a-box> <!-- Living -->
+      <a-box width="6" height="3.0" depth="0.2" position="-5 2 -11" color="#9fd3ff" opacity="0.5"></a-box> <!-- Bedroom 1 -->
+      <a-box width="6" height="3.0" depth="0.2" position="0 2 -11" color="#9fd3ff" opacity="0.5"></a-box> <!-- Bedroom 2 -->
+      <a-box width="6" height="3.0" depth="0.2" position="7 2 -11" color="#9fd3ff" opacity="0.5"></a-box> <!-- Kitchen -->
+
+        <!-- Main Roof Slab -->
+        <a-box 
+            position="0 4.4 0"
+            width="25"
+            height="-1"
+            depth="21.7"
+            color="#fff">
+        </a-box>
+
+        <a-box 
+            position="0 0.1 0"
+            width="14"
+            height="0.2"
+            depth="12"
+            color="#EAEAEA">
+        </a-box>
+       
+
+
+        
+
+        <!-- Living Room -->
+  <a-plane 
+      position="-5 0.6 2"   
+      rotation="-90 0 0"     
+      width="12"            
+      height="12"            
+      material="src: #floorTile; repeat: 12 12">
+  </a-plane>
+    
+    <!-- TV -->
+    <a-entity 
+            gltf-model="#tvModel"
+            position="2 0.7 0"
+              rotation='0 180 '
+            scale="2.5 2.5 2.5">
+    </a-entity>
+        
+    <a-entity 
+        gltf-model="#sofaModel"
+        position="-1 0.7 2"
+        scale="1 1 1"
+        rotation="0 180 0">
+    </a-entity>
+    <a-entity 
+        gltf-model="#sofaModel"
+        position="3 0.7 5"
+        scale="1 1 1"
+        rotation="0 270 0">
+    </a-entity>
+    <a-entity 
+        gltf-model="#sofaModel"
+        position="6 0.7 2"
+        scale="1 1 1"
+        rotation="0 360 0">
+        
+    </a-entity>
+        
+    <a-entity 
+        gltf-model="#flatModel"
+        position="3. 1.5 -0.3"
+        scale="1 1 1"
+        rotation="0 270 0">
+    </a-entity>
+        
+    <a-entity 
+        gltf-model="#remoteModel"
+        position="3. 1 1.5"
+        scale="0.5 0.5 0.5"
+        rotation="0 270 0">
+    </a-entity>
+    
+        
+     <a-light type="point" 
+         color="#ffffff" 
+         intensity="0.8" 
+         distance="10" 
+         position="2 1 2">
+    </a-light>
+
+    <!-- Coffee Table (optional model) -->
+    <a-box position="3 0.7 1.5" width="2" height="0.5" depth="1" color="#654321"></a-box>
+
+    <!-- Rug -->
+    <a-plane position="3 0.7 2" rotation="-90 0 0" width="1" height="0.5" color="#C49E69" opacity="0.9"></a-plane>
+
+
+  <!-- Kitchen -->
+  <a-plane 
+      position="5 0.6 -1" 
+      rotation="-90 0 0" 
+      width="8" 
+      height="20" 
+      material="src: #floorTile; repeat: 8 20">
+  </a-plane>
+    <a-entity 
+        gltf-model="#kitchenModel"
+        position="-9.4 1  -10"      
+        rotation="0 360 0"      
+        scale="1.5 1.5 1.5">          
+    </a-entity>
+    <a-light type="point" 
+         color="#ffffff" 
+         intensity="0.8" 
+         distance="10" 
+         position="-9 1 -10">
+    </a-light>
+
+  <!-- Bedroom 1 -->
+  <a-plane 
+      position="-5 0.7 -5" 
+      rotation="-90 0 0" 
+      width="12" 
+      height="15" 
+      material="src: #floorTile; repeat: 12 15">
+  </a-plane>
+   
+
+  <!-- Washroom -->
+  <a-plane 
+      position="0 0.6 -5" 
+      rotation="-90 0 0" 
+      width="6" 
+      height="6" 
+      material="src: #floorTile; repeat: 6 6">
+  </a-plane>
+    <a-entity 
+        gltf-model="#wcModel"
+        position="4.3 0.7  -6"      
+        rotation="0 -99 0"      
+        scale="0.5 0.5 0.5">          
+    </a-entity>
+ <a-entity 
+        gltf-model="#diningModel"
+        position="4.3 1  -6"      
+        rotation="0 -99 0"      
+        scale="5.5 5.5 5.5">          
+    </a-entity>
+  <!-- Bedroom -->
+  <a-plane 
+      position="7 0.6 -1" 
+      rotation="-90 0 0" 
+      width="8" 
+      height="20" 
+      material="src: #floorTile; repeat: 8 20">
+  </a-plane>
+    <a-entity 
+        gltf-model="#bedModel"
+        position="-6 0.7 0"
+        scale="1 1 1"
+        rotation="0 360 0">
+    </a-entity>
+      <a-entity 
+        gltf-model="#computerModel"
+        position="-5 0.7 7"
+        scale="0.8 0.8 0.8"
+        rotation="0 360 0">
+    </a-entity>
+        
+            
+    <a-entity 
+        gltf-model="#wardrobeModel"
+        position="-10.8 0.6 1.5"
+        scale="0.009 0.015 0.005"
+        rotation="0 450 0">
+    </a-entity>
+    <a-light type="point" 
+         color="blue" 
+         intensity="2.3" 
+         distance="44" 
+         position="-8 1 1.5">
+    </a-light>
+
+    </a-entity>
+    
+
+
+
+</a-entity>
+
+<!-- Villa Front Gate (Main Door) -->
+<a-entity id="villaFrontGate" position="0 0 -9"> <!-- Front wall Z position -->
+
+  <!-- Door Panel -->
+  <a-box id="frontGatePanel" width="3" height="3" depth="0.3" 
+         position="0 1.5 0" 
+         color="rgba(139, 69, 19, 0.96)"
+         material="metalness:0.9; roughness:0.25"
+         shadow="cast:true">
+    <!-- Optional: sliding animation -->
+    <a-animation attribute="position" to="3 1.5 0" dur="2000" begin="openDoor" fill="forwards"></a-animation>
+  </a-box>
+
+  <!-- Door Frame -->
+  <a-box width="3.2" height="3.2" depth="0.1" position="0 1.5 0.15" color=#6F4E37></a-box>
+
+</a-entity>
+
+
+
+    <!-- Sky -->
+    <a-sky src="#skyTexture" rotation="0 -90 0" theta-length="180"></a-sky>
+
+<!-- Surrounding lawn -->
+<a-plane position="0 0 0" rotation="-90 0 0" width="200" height="200" material="src: #grassTexture; repeat: 50 50"></a-plane>
+
+  </a-scene>
+</body>
+</html>
